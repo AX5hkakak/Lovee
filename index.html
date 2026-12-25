@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Red Thread of Love</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-center: #2b050d;
+      --bg-edge: #090103;
+      --thread: #ff4769;
+      --glow: rgba(255, 71, 105, 0.85);
+      --text: #f8e8eb;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at center, var(--bg-center) 0%, var(--bg-edge) 75%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      height: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .caption {
+      position: absolute;
+      top: 40px;
+      color: var(--text);
+      font-size: clamp(1.5rem, 3.5vw, 2.3rem);
+      font-style: italic;
+      letter-spacing: 0.5px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 1.2s ease, transform 1.2s ease;
+      text-shadow: 0 0 12px rgba(255, 71, 105, 0.35);
+    }
+
+    .caption.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .thread-path {
+      fill: none;
+      stroke: var(--thread);
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 5px var(--glow)) drop-shadow(0 0 12px rgba(255, 71, 105, 0.45));
+    }
+
+    /* النص المرسوم بالخيط */
+    .thread-text {
+      font-family: 'Great Vibes', cursive;
+      font-size: 112px;
+      fill: none;
+      stroke: var(--thread);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 5px var(--glow)) drop-shadow(0 0 12px rgba(255, 71, 105, 0.45));
+      stroke-dasharray: 900;
+      stroke-dashoffset: 900;
+      opacity: 0;
+    }
+
+    .thread-text.draw {
+      opacity: 1;
+      animation: drawText 3.2s ease forwards;
+    }
+
+    .thread-text.fade-out {
+      transition: opacity 1s ease;
+      opacity: 0;
+    }
+
+    @keyframes drawText {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    #heart {
+      stroke-width: 2.8;
+      fill: var(--thread);
+      fill-opacity: 0;
+      transition: fill-opacity 1.6s ease, opacity 1s ease;
+    }
+
+    #heart.filled {
+      fill-opacity: 0.14;
+    }
+
+    #scroll-group {
+      opacity: 0;
+      transition: opacity 1.2s ease;
+    }
+
+    #scroll-group.show {
+      opacity: 1;
+    }
+
+    .replay-btn {
+      margin-top: 10px;
+      padding: 8px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 71, 105, 0.5);
+      background: rgba(255, 71, 105, 0.1);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease, background 0.3s ease;
+    }
+
+    .replay-btn.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .replay-btn:hover {
+      background: rgba(255, 71, 105, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stage">
+    <div id="caption1" class="caption">Mine always leads to you.</div>
+    <div id="caption2" class="caption">And it beats for you.</div>
+
+    <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="parchment" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f3e1c2" />
+          <stop offset="50%" stop-color="#d7be96" />
+          <stop offset="100%" stop-color="#9e8259" />
+        </linearGradient>
+      </defs>
+
+      <!-- 1. الخط الداخل من الشمال لليمين -->
+      <path id="intro-line" class="thread-path" d="M -60 210 Q 120 190 220 205 T 760 200" />
+
+      <!-- 2. كلمة My love المرسومة بالخيط -->
+      <text id="love-word" class="thread-text" x="350" y="215" text-anchor="middle">My love</text>
+
+      <!-- 3. مسار القلب -->
+      <path
+        id="heart"
+        class="thread-path"
+        d="M 150 280
+           L 350 245
+           C 295 200 265 160 265 125
+           C 265 92 292 70 322 70
+           C 338 70 347 80 350 92
+           C 353 80 362 70 378 70
+           C 408 70 435 92 435 125
+           C 435 160 405 200 350 245
+           L 550 280"
+      />
+
+      <!-- 4. لفة الرسالة والفيونكة -->
+      <g id="scroll-group">
+        <rect x="200" y="152" width="300" height="36" rx="18" fill="url(#parchment)" />
+        <ellipse cx="204" cy="170" rx="8" ry="18" fill="#8f7249" />
+        <ellipse cx="496" cy="170" rx="8" ry="18" fill="#8f7249" />
+        <!-- الخيط والفيونكة حول الرسالة -->
+        <path
+          id="bow"
+          class="thread-path"
+          d="M 350 150 L 350 190
+             M 350 170
+             C 325 130 295 148 318 168
+             C 330 178 345 173 350 170
+             C 355 173 370 178 382 168
+             C 405 148 375 130 350 170
+             C 338 205 322 218 308 232
+             M 350 170
+             C 366 205 402 225 465 265"
+        />
+      </g>
+    </svg>
+
+    <button id="replay" class="replay-btn">إعادة التشغيل</button>
+  </div>
+
+  <script>
+    const introLine = document.getElementById('intro-line');
+    const loveWord = document.getElementById('love-word');
+    const heart = document.getElementById('heart');
+    const scrollGroup = document.getElementById('scroll-group');
+    const bow = document.getElementById('bow');
+    const caption1 = document.getElementById('caption1');
+    const caption2 = document.getElementById('caption2');
+    const replayBtn = document.getElementById('replay');
+
+    function prepPath(el) {
+      const len = el.getTotalLength();
+      el.style.transition = 'none';
+      el.style.strokeDasharray = len;
+      el.style.strokeDashoffset = len;
+      el.style.opacity = '1';
+      return len;
+    }
+
+    function drawPath(el, duration, delay = 0) {
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          el.style.transition = `stroke-dashoffset ${duration}ms cubic-bezier(0.4, 0, 0.2, 1)`;
+          el.style.strokeDashoffset = '0';
+          setTimeout(resolve, duration);
+        }, delay);
+      });
+    }
+
+    async function runSequence() {
+      // تصفير الحالة
+      replayBtn.classList.remove('show');
+      caption1.classList.remove('show');
+      caption2.classList.remove('show');
+      loveWord.className.baseVal = 'thread-text';
+      heart.classList.remove('filled');
+      scrollGroup.classList.remove('show');
+
+      prepPath(introLine);
+      prepPath(heart);
+      prepPath(bow);
+
+      // المشهد الأول: دخول الخيط
+      await drawPath(introLine, 1200);
+      introLine.style.transition = 'opacity 0.6s ease';
+      introLine.style.opacity = '0';
+
+      // كتابة My love
+      loveWord.classList.add('draw');
+      setTimeout(() => caption1.classList.add('show'), 700);
+      await new Promise(r => setTimeout(r, 4200));
+
+      // إخفاء المشهد الأول
+      loveWord.classList.add('fade-out');
+      caption1.classList.remove('show');
+      await new Promise(r => setTimeout(r, 900));
+
+      // المشهد الثاني: رسم القلب
+      caption2.classList.add('show');
+      await drawPath(heart, 2800);
+      heart.classList.add('filled');
+      await new Promise(r => setTimeout(r, 2200));
+
+      // إخفاء القلب
+      heart.style.transition = 'opacity 0.9s ease, fill-opacity 0.9s ease';
+      heart.style.opacity = '0';
+      heart.style.fillOpacity = '0';
+      caption2.classList.remove('show');
+      await new Promise(r => setTimeout(r, 900));
+
+      // المشهد الثالث: لفة الرسالة والفيونكة
+      scrollGroup.classList.add('show');
+      await drawPath(bow, 2200, 300);
+
+      replayBtn.classList.add('show');
+    }
+
+    replayBtn.addEventListener('click', runSequence);
+    window.addEventListener('load', runSequence);
+  </script>
+</body>
+</html>
